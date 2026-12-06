@@ -60,7 +60,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
   <div class="cake">🎂</div>
   <h1>Happy Birthday</h1>
   <div class="name" id="nm"></div>
-  <p class="sub">Aaj ka din sirf tumhara hai. Aapke liye ek chhota sa surprise ha 💕</p>
+  <p class="sub">Aaj ka din sirf aapka ha. Aapke liye ek chhota sa surprise ha 💕</p>
   <button id="open"> clike cutie 👈🏻🎁</button>
 </section>
 
@@ -87,7 +87,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
 var NAME = "Meri payari bachi";
 
 document.getElementById('nm').textContent = NAME + " 💕";
-document.getElementById('to').textContent = "Meri pyaari " + NAME + ",";
+document.getElementById('to').textContent = " " + NAME + ",";
 
 var cv = document.getElementById('c'), ctx = cv.getContext('2d'), parts = [], running = false;
 function size(){ cv.width = innerWidth; cv.height = innerHeight; }
