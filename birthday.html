@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday!</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff0f5; --bg2:#ffd6e7; --text:#4a1d33; --accent:#e91e63; --card:rgba(255,255,255,.75);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg1:#2a0f1e;--bg2:#4a1530;--text:#ffe3ee;--accent:#ff6fa5;--card:rgba(255,255,255,.08);}
+}
+:root[data-theme="dark"]{--bg1:#2a0f1e;--bg2:#4a1530;--text:#ffe3ee;--accent:#ff6fa5;--card:rgba(255,255,255,.08);}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Poppins',system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;
+  overflow-x:hidden;text-align:center;
+}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;z-index:2}
+.cake{font-size:76px;animation:bounce 2s ease-in-out infinite}
+h1{font-family:'Dancing Script',cursive,serif;font-size:clamp(44px,12vw,84px);margin:8px 0 0;color:var(--accent);line-height:1.1}
+.name{font-family:'Dancing Script',cursive,serif;font-size:clamp(30px,8vw,52px);margin:4px 0 20px}
+.sub{font-weight:300;max-width:420px;margin:0 auto 28px;line-height:1.6}
+button{
+  font:500 18px 'Poppins',sans-serif;color:#fff;background:linear-gradient(135deg,#ff5e9c,#e91e63);
+  border:0;border-radius:40px;padding:14px 32px;cursor:pointer;box-shadow:0 8px 24px rgba(233,30,99,.4);
+  animation:pulse 1.8s infinite;
+}
+button:active{transform:scale(.96)}
+#letterWrap{display:none;padding:10px 20px 60px;position:relative;z-index:2}
+.letter{
+  max-width:560px;margin:0 auto;background:var(--card);backdrop-filter:blur(8px);
+  border-radius:24px;padding:32px 24px;box-shadow:0 12px 40px rgba(0,0,0,.12);
+}
+.letter h2{font-family:'Dancing Script',cursive,serif;font-size:36px;color:var(--accent);margin:0 0 16px}
+.line{opacity:0;transform:translateY(12px);transition:all .9s ease;line-height:1.85;margin:0 0 14px;font-size:17px}
+.line.show{opacity:1;transform:none}
+.sign{font-family:'Dancing Script',cursive,serif;font-size:30px;color:var(--accent);margin-top:20px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:560px;margin:24px auto 0}
+.card{flex:1 1 140px;background:var(--card);border-radius:18px;padding:16px 10px;font-size:15px}
+.card span{display:block;font-size:30px;margin-bottom:6px}
+.balloon{position:fixed;bottom:-120px;font-size:44px;z-index:1;animation:rise linear forwards;pointer-events:none}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+@keyframes rise{to{transform:translateY(-130vh) rotate(12deg)}}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+@keyframes pulse{50%{box-shadow:0 8px 34px rgba(233,30,99,.7)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section class="hero" id="hero">
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday</h1>
+  <div class="name" id="nm"></div>
+  <p class="sub">Aaj ka din sirf tumhara hai. Tumhare liye ek chhota sa surprise hai 💕</p>
+  <button id="open">Surprise kholo 🎁</button>
+</section>
+
+<section id="letterWrap">
+  <div class="letter">
+    <h2 id="to"></h2>
+    <p class="line">Aaj ka din bahut khaas hai, kyunki aaj us insaan ka din hai jisne meri zindagi ko sachmuch ghar bana diya.</p>
+    <p class="line">Tumhari muskaan meri subah hai, aur tumhari baatein meri sabse sukoon bhari shaam.</p>
+    <p class="line">Tum har haal mein mere saath khadi rahi. Meri galtiyon ko pyaar se sambhala, aur mere chhote-chhote sapno ko bhi bada maana.</p>
+    <p class="line">Mere paas shabd kam hain, par pyaar bahut zyada hai. Rab kare tumhara har din khushiyon, hansi aur sukoon se bhara ho.</p>
+    <p class="line">Main hamesha tumhare saath hoon, aur hamesha rahunga. Tum meri duniya ho. ❤️</p>
+    <p class="line"><b>Janamdin bahut bahut mubarak ho, meri jaan! 🥳</b></p>
+    <div class="sign line">Hamesha sirf tumhara 💖</div>
+  </div>
+  <div class="cards">
+    <div class="card"><span>😊</span>Tumhari muskaan meri khushi hai</div>
+    <div class="card"><span>🤗</span>Tumhara saath meri taakat hai</div>
+    <div class="card"><span>💞</span>Tum meri sabse pyaari wife ho</div>
+  </div>
+</section>
+
+<script>
+// ✏️ Yahan apni wife ka naam likho (jaise "Priya"). Abhi "Meri Jaan" likha hai.
+var NAME = "Meri Jaan";
+
+document.getElementById('nm').textContent = NAME + " 💕";
+document.getElementById('to').textContent = "Meri pyaari " + NAME + ",";
+
+var cv = document.getElementById('c'), ctx = cv.getContext('2d'), parts = [], running = false;
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener('resize', size);
+
+function burst(){
+  var cols = ['#ff5e9c','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff8fab'];
+  for (var i = 0; i < 160; i++){
+    parts.push({
+      x: innerWidth/2, y: innerHeight/2.2,
+      vx: (Math.random()-.5)*16, vy: Math.random()*-14-3,
+      s: Math.random()*7+4, c: cols[i % cols.length], r: Math.random()*6, life: 160
+    });
+  }
+  if (!running){ running = true; tick(); }
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(function(p){ return p.life > 0; });
+  parts.forEach(function(p){
+    p.x += p.vx; p.y += p.vy; p.vy += .3; p.r += .2; p.life--;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+    ctx.globalAlpha = Math.min(1, p.life/40);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); ctx.restore();
+  });
+  if (parts.length){ requestAnimationFrame(tick); } else { running = false; }
+}
+function balloons(){
+  var em = ['🎈','💖','🎈','🌸','💕','🎉'];
+  for (var i = 0; i < 18; i++){
+    (function(i){
+      setTimeout(function(){
+        var b = document.createElement('div');
+        b.className = 'balloon';
+        b.textContent = em[i % em.length];
+        b.style.left = Math.random()*92 + 'vw';
+        b.style.animationDuration = (6 + Math.random()*5) + 's';
+        document.body.appendChild(b);
+        setTimeout(function(){ b.remove(); }, 12000);
+      }, i*350);
+    })(i);
+  }
+}
+document.getElementById('open').addEventListener('click', function(){
+  burst(); balloons();
+  document.getElementById('hero').style.display = 'none';
+  var w = document.getElementById('letterWrap');
+  w.style.display = 'block';
+  scrollTo(0,0);
+  document.querySelectorAll('.line').forEach(function(l,i){
+    setTimeout(function(){ l.classList.add('show'); }, 500 + i*1400);
+  });
+  setTimeout(burst, 3000);
+  setTimeout(burst, 8000);
+});
+</script>
+</body>
+</html>
